@@ -1,6 +1,6 @@
-/* S-21 v1.1.1 DEV: encrypted shell ONLY. Never cache ZIP, Excel, Drive, or arbitrary URLs. */
+/* S-21 v1.1.1: encrypted shell ONLY. Never cache ZIP, Excel, Drive, or arbitrary URLs. */
 'use strict';
-const CACHE='s21-independent-program-v111-dev', BASE=new URL('./', self.registration.scope);
+const CACHE='s21-independent-program-v111-release', BASE=new URL('./', self.registration.scope);
 const PATHS=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const ALLOWED=new Set(PATHS.map(path=>new URL(path,BASE).href));
 const ROOT=new URL('',BASE).href, ENTRY=new URL('index.html',BASE).href;
