@@ -1,0 +1,29 @@
+name: S21 isolated smoke
+on:
+  push:
+    branches: ['dev/auto08-ci']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check baseline and synthetic data
+        run: |
+          python3 - <<'PY'
+          import pathlib, hashlib, json
+          p=pathlib.Path('index.html')
+          assert p.is_file()
+          assert p.stat().st_size == 944731
+          data=p.read_bytes()
+          blob=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          assert blob == '0a8349c085ecb26a97cba462a52952c8ac65b7bf'
+          for f in ['manifest.webmanifest','sw.js']:
+              assert pathlib.Path(f).is_file()
+          json.loads(pathlib.Path('manifest.webmanifest').read_text())
+          fixture=[{'hours':21},{'hours':34}]
+          assert sum(x['hours'] for x in fixture)==55
+          print('Baseline integrity and synthetic harness smoke passed; not application function tests')
+          PY
