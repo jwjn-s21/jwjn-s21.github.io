@@ -1,6 +1,6 @@
-/* S-21 v1.13: encrypted shell ONLY. Never cache ZIP, Excel, Drive, or arbitrary URLs. */
+/* S-21 v1.2 CP084 candidate: program shell ONLY. Never cache ZIP, Excel, Drive, or arbitrary URLs. */
 'use strict';
-const CACHE='s21-independent-program-v113-release', BASE=new URL('./', self.registration.scope);
+const CACHE='s21-independent-program-v12-cp084', BASE=new URL('./', self.registration.scope);
 const PATHS=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const ALLOWED=new Set(PATHS.map(path=>new URL(path,BASE).href));
 const ROOT=new URL('',BASE).href, ENTRY=new URL('index.html',BASE).href;
@@ -24,7 +24,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k.startsWith('s21-independent-program-')&&k!==CACHE)await caches.delete(k);
+ // Preserve all prior caches for rollback; this worker uses only its own cache.
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{
@@ -41,4 +41,3 @@ self.addEventListener('fetch',e=>{
   }catch(err){const fallback=await local();if(fallback)return fallback;throw err;}
  })());
 });
-
