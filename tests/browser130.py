@@ -78,6 +78,11 @@ with tempfile.TemporaryDirectory(prefix='s21-test-only-') as tmp:
      expect(page.locator('#nav08-status')).to_contain_text('4/4')
     test('BR-05','Four connected synthetic workbooks',data)
     nav(page,0,5)
+    def sums():
+     nav(page,1,1);expect(page.locator('#aggYear')).to_have_value('both')
+     row=page.locator('#aggRows tr').filter(has_text='2026-11')
+     assert row.locator('td').all_text_contents()[:5]==['2026-11','1 / 0','1 / 2 / 15','1 / 1 / 33','3 / 3 / 48']
+    test('BR-05-values','Expected aggregate values from reused fixture',sums)
     for group,values in groups.items():
      def start_group():
       nav(page,1,group);sel=page.locator('#outputView129');expect(sel).to_be_visible();assert sel.locator('option').evaluate_all('(opts)=>opts.map(o=>o.value)')==values
@@ -100,6 +105,15 @@ with tempfile.TemporaryDirectory(prefix='s21-test-only-') as tmp:
      def run():
       nav(page,1,1);page.locator('#outputView129').select_option(val);expect(page.locator('#'+btn)).to_be_visible();download(btn,kind)
      test('BR-08-'+btn,'Summary download',run)
+    def extra_summary():
+     nav(page,1,1);page.locator('#outputView129').select_option('1:3')
+     for btn in ['aggSpecial','aggMissionary']:expect(page.locator('#'+btn)).to_be_visible();download(btn,'pdf')
+    test('BR-08-special-missionary','Existing internal report buttons and downloads',extra_summary)
+    def periods():
+     nav(page,1,1);page.locator('#outputView129').select_option('1:2')
+     for y in ['2026','2027','both']:
+      page.locator('#aggYear').select_option(y);expect(page.locator('#aggYear')).to_have_value(y);download('aggReg','pdf')
+    test('BR-08-periods','Previous/current/both summary PDF',periods)
     def s88():
      nav(page,1,3);expect(page.locator('#s88Zoom129')).to_be_visible();expect(page.locator('#s88Scope129')).to_have_value('both');page.locator('#s88Zoom129').check();download('s88total113','pdf')
     test('BR-08-S88','S-88 zoom and one-page PDF',s88)
@@ -140,7 +154,7 @@ with tempfile.TemporaryDirectory(prefix='s21-test-only-') as tmp:
  assert hashlib.sha256((SITE/'index.html').read_bytes()).hexdigest()==sha
  results.append({'id':'BR-12','status':'PASS','candidate_sha256':sha,'isolated_test_copy_sha256':hashlib.sha256((tmp/'index.html').read_bytes()).hexdigest()})
  if errors:results.append({'id':'BR-JS','status':'FAIL','errors':errors})
- report={'candidate_sha256':sha,'results':results,'uncovered':['BR-05 exact expected numeric values','BR-08 all Excel/ZIP paths and pixel comparison','BR-10 dirty edit protection','Galaxy/iPad physical devices']}
+ report={'candidate_sha256':sha,'results':results,'uncovered':['BR-08 all Excel/ZIP paths and pixel comparison','BR-10 dirty edit protection','Galaxy/iPad physical devices']}
  (OUT/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
  print(json.dumps({'pass':sum(x['status']=='PASS' for x in results),'fail':sum(x['status']=='FAIL' for x in results),'blocked':sum(x['status']=='BLOCKED' for x in results)}),flush=True)
  server.shutdown()
