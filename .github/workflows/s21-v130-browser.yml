@@ -1,0 +1,32 @@
+name: S21 v1.30 isolated browser audit (NO DEPLOY)
+on:
+  push:
+    branches: [v130-browser-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    if: github.ref == 'refs/heads/v130-browser-audit'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test runner
+        run: |
+          pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Run actual browser audit, synthetic data only
+        run: python tests/browser130.py
+      - name: Retain non-sensitive test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s21-v130-browser-evidence
+          path: browser-evidence/results.json
+          retention-days: 7

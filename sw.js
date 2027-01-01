@@ -1,6 +1,6 @@
-/* S-21 v1.29: program shell ONLY. Never cache ZIP, Excel, Drive, or arbitrary URLs. */
+/* S-21 v1.30: program shell ONLY. Never cache ZIP, Excel, Drive, or arbitrary URLs. */
 'use strict';
-const CACHE='s21-independent-program-v129', BASE=new URL('./', self.registration.scope);
+const CACHE='s21-independent-program-v130', BASE=new URL('./', self.registration.scope);
 const PATHS=['','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const ALLOWED=new Set(PATHS.map(path=>new URL(path,BASE).href));
 const ROOT=new URL('',BASE).href, ENTRY=new URL('index.html',BASE).href;
