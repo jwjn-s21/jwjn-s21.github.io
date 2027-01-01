@@ -59,8 +59,12 @@ with tempfile.TemporaryDirectory(prefix='s21-test-only-') as tmp:
     page.evaluate('window.scrollTo(0,0)');page.locator(f'#nav08-{level} button[data-index="{n}"]').click()
    c,page=context()
    test('BR-02','Initial password gate',lambda:(gate(page),expect(page).to_have_title('S-21 v1.30'),expect(page.locator('#gate095')).to_be_visible()))
+   def wait_auth(page):
+    try: expect(page.locator('#gate095')).to_have_count(0,timeout=15000)
+    except Exception as e:
+     raise AssertionError('Authentication gate: '+page.locator('#gate095 [role="alert"]').inner_text()+'; JS: '+str(errors)) from e
    def auth():
-    login(page,'7301');expect(page.locator('#gate095')).to_have_count(0,timeout=20000);expect(page.locator('#nav08-0 button[data-index="5"]')).to_be_visible()
+    login(page,'7301');wait_auth(page);expect(page.locator('#nav08-0 button[data-index="5"]')).to_be_visible()
    ok=test('BR-03','Normal master authentication',auth)
    def reject(path,pw,message):
     cc,pp=context()
@@ -122,14 +126,14 @@ with tempfile.TemporaryDirectory(prefix='s21-test-only-') as tmp:
      urls=page.evaluate("async()=> (await (await caches.open('s21-independent-program-v130')).keys()).map(x=>new URL(x.url).pathname)")
      assert set(urls)=={'/','/index.html','/manifest.webmanifest','/icon-192.png','/icon-512.png'}
      c.set_offline(True)
-     try:page.reload();expect(page).to_have_title('S-21 v1.30');expect(page.locator('#gate095').or_(page.locator('#screen08'))).to_be_visible(timeout=15000)
+     try:page.reload();expect(page).to_have_title('S-21 v1.30');expect(page.locator('#gate095:visible, #screen08:visible')).to_be_visible(timeout=15000)
      finally:c.set_offline(False)
     test('BR-11','Program-only service-worker cache and offline reload',offline)
    else:blocked(['BR-05','BR-06','BR-07','BR-08','BR-10','BR-11'],'master authentication failed')
    def general():
     cc,pp=context()
     try:
-     login(pp,'7302');expect(pp.locator('#gate095')).to_have_count(0,timeout=20000);expect(pp.locator('#nav08-0 button[data-index="5"]')).to_be_hidden();nav(pp,0,4);expect(pp.locator('#view08')).to_be_visible();expect(pp.locator('#currentPdf93')).to_be_hidden()
+     login(pp,'7302');wait_auth(pp);expect(pp.locator('#nav08-0 button[data-index="5"]')).to_be_hidden();nav(pp,0,4);expect(pp.locator('#view08')).to_be_visible();expect(pp.locator('#currentPdf93')).to_be_hidden()
     finally:cc.close()
    test('BR-09b','General user read-only access',general)
    c.close();browser.close()
