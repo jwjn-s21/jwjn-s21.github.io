@@ -22,7 +22,7 @@ jobs:
           pip install playwright==1.62.0 openpyxl pymupdf
           python -m playwright install --with-deps chromium
       - name: Run actual browser audit, synthetic data only
-        run: python tests/browser130_residual.py
+        run: python tests/browser130_followup.py
       - name: Retain non-sensitive test evidence
         if: always()
         uses: actions/upload-artifact@v4
