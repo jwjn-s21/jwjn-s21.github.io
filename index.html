@@ -31,7 +31,7 @@ header .head08 #headerHelp095{flex:none}
 .s21Security113 #recoveryChange096 {background:#f3e8ff;color:#6b21a8!important;}
 .s21Security113 #fingerprint095 {background:#fff7ed;color:#9a3412!important;}
 </style>
-<title>S-21 v1.27</title><style>
+<title>S-21 v1.28</title><style>
 /* v1.25 RP statistics isolated styles */
 .rp125check{border:1px solid #ccd9e4;border-radius:8px;margin:8px 0;padding:8px;font-size:.9rem}.rp125check summary{cursor:pointer;color:#205470;font-weight:700}.rp125body{min-width:0}.rp125kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;margin:8px 0}.rp125kpis>div{border:1px solid #dbe4ec;border-radius:8px;padding:7px;min-width:0;display:grid;gap:4px}.rp125kpis small{font-size:11px}.rp125kpis strong{font-size:15px;overflow-wrap:anywhere}.rp125bar{margin:6px 0;padding:5px 0;border-bottom:1px solid #e4eaf0}.rp125barhead{display:grid;grid-template-columns:minmax(84px,1fr) auto auto;gap:5px;align-items:center;font-size:12px}.rp125barhead button{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:12px;padding:5px}.rp125barhead span,.rp125barhead strong{text-align:right}.rp125track{position:relative;display:flex;overflow:hidden;height:14px;background:#e8edf2;border-radius:4px;margin:5px 0}.rp125track i{height:100%;display:block;background:#1769aa;flex:none}.rp125track>span{position:absolute;top:0;bottom:0;border-left:2px dashed #334155}.rp125table{min-width:0;margin:8px 0}.rp125table table{font-size:12px}.rp125table button{font-size:12px;padding:5px;white-space:normal}.rp125line{max-width:100%;margin:8px 0}.rp125line svg{display:block;width:100%;height:auto}.rp125legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}.rp125legend span{border-left:9px solid;padding-left:4px}.rp125detail:empty{display:none}
 
@@ -372,7 +372,7 @@ header.rc2compact #nav08-0 > button > svg { display: none; }
 .dashkpi.role077-special > span,.dashkpi.role077-special > b,tr.role077-special > td{color:#C28A36}
 .dashkpi.role077-missionary > span,.dashkpi.role077-missionary > b,tr.role077-missionary > td{color:#8055BC}
 .att-face113 td{color:#16834B}.att-zoom113 td{color:#2563EB}.att-total113 td{color:#172D40;font-weight:700}
-</style><header><h1>S-21 전도인 기록 카드 생성기</h1><p>v1.27 · 최근 두 봉사 연도 · 오프라인 · 외부 전송 없음</p></header><main>
+</style><header><h1>S-21 전도인 기록 카드 생성기</h1><p>v1.28 · 최근 두 봉사 연도 · 오프라인 · 외부 전송 없음</p></header><main>
 <section><h2>1. 엑셀 자료 연결</h2><p>표준 이름의 파일은 선택한 폴더에서 자동 연결합니다. 이름이 다르면 한 번에 선택하십시오. 파일 내용으로 종류와 연도를 확인합니다.</p><label for="multiFiles">엑셀 여러 개 선택 (순서 무관)</label><input id="multiFiles" type="file" accept=".xlsx" multiple><div class="row"><button id="folderPick">자료 폴더 연결</button><button id="folderRefresh" class="secondary">연결 폴더 다시 읽기</button><button id="forgetFolder" class="secondary">폴더 권한 연결 해제</button></div><p id="connectInfo" class="muted" role="status"></p><div id="fileStatus" class="scroll"></div><details><summary>개별 선택 (기존 방식)</summary><label>전도인 기록표 (최신 명부·전입·전출 3개 시트)</label><input id="roster" type="file" accept=".xlsx"><div class="cols"><div><label>2026_월별보고.xlsx (2025.09~2026.08)</label><input id="y26" type="file" accept=".xlsx"></div><div><label>2027_월별보고.xlsx (2026.09~2027.08)</label><input id="y27" type="file" accept=".xlsx"></div></div><label>이전 회중 기록표 (선택 · 개인 S-21 전용)</label><input id="priorFile" type="file" accept=".xlsx"></details><p id="priorInfo" class="muted"></p><p><button id="load">자료 검사 및 불러오기</button></p><small>명부가 없는 과거 전도인은 월별 ID와 성명으로 보존합니다. 개인 정보가 확인되지 않은 항목은 빈칸으로 출력합니다. 자료는 기기 내 메모리에만 저장됩니다.</small><p id="msg" role="status" aria-live="polite"></p></section>
 <section id="dashboard"><h2>2. 기록 바로 보기</h2><p class="muted">입력된 원자료로 재계산합니다. 미입력 월은 0으로 처리하지 않습니다. S-21 종합 PDF의 기존 기록 재현 기준과 별도로 실제 야외 봉사 기준을 표시합니다.</p><div class="dashnav" role="group" aria-label="조회 메뉴"><button data-view="annual" aria-pressed="true">봉사 연도 종합</button><button data-view="monthly" aria-pressed="false">월별 종합</button><button data-view="statistics" aria-pressed="false">통계 분석</button><button id="goPerson">개인 기록 검색</button></div><div class="row"><label for="dashYear">봉사 연도</label><select id="dashYear"><option value="2027">2027 봉사 연도</option><option value="2026">2026 봉사 연도</option></select><label for="dashMonth">보고월</label><select id="dashMonth"></select></div><p id="dashStatus" class="muted" role="status">엑셀 3종을 불러오세요.</p><div id="officialPanel"></div><div id="dashBody"></div></section>
 <section id="personalSection"><h2>3. 출력 범위 및 개인 기록</h2><label>봉사 연도</label><select id="scope"><option value="both">2026 + 2027 (두 연도)</option><option value="2026">2026</option><option value="2027">2027</option></select><div class="stats" style="margin-top:12px"><div class="stat">전도인 카드<b id="nPub">0</b></div><div class="stat">보조 파이오니아 카드<b id="nAux">0</b></div><div class="stat">정규·특별 파이오니아 카드<b id="nReg">0</b></div></div><p id="summary" class="muted"></p><div class="filterrow"><div><label>명부 범위</label><select id="filterRoster"><option value="all">전체·과거 포함</option><option value="current" selected>최신 명부</option><option value="past">과거·전출</option></select></div><div><label>최신 집단</label><select id="filterGroup"><option value="all">모든 집단</option></select></div><div><label>최신 자격</label><select id="filterRole"><option value="all">모든 자격</option><option value="pub">전도인</option><option value="reg">정규 파이오니아</option><option value="special">특별 파이오니아</option><option value="missionary">야외 선교인</option></select></div></div><div class="row"><input id="search" placeholder="성명 또는 ID 검색"><select id="person"></select><button id="onePdf" disabled>선택 전도인 PDF</button></div><p id="personInfo" class="muted"></p><div class="scroll"><table><thead><tr><th>월</th><th>참여</th><th>구분</th><th>연구</th><th>야외 시간</th><th>시간고려</th><th>비고</th></tr></thead><tbody id="rows"></tbody></table></div><label>PDF 미리보기</label><select id="previewYear"></select><canvas id="preview" width="1428" height="2020"></canvas></section>
@@ -401,7 +401,7 @@ function dtcKpis113(ps,latest){return [['장로',ps.filter(p=>p.elder).length+'�
 function personData(r){let name=trim(r['성명']),id=trim(r.ID)||name;must(name&&id,'성명 누락');let gender=norm(r['성별']),hope=norm(r['구분']);must(['','남','남자','남성','여','여자','여성','m','f'].includes(gender),`${name}: 성별 값 오류`);must(['','다른양','기름부음받은자','기름부음'].includes(hope),`${name}: 구분 값 오류`);let p={id,name,group:trim(r['집단']),birth:date(r['생년월일'],name+' 생년월일'),baptism:date(r['침례 일자'],name+' 침례 일자'),gender:['남','남자','남성','m'].includes(gender)?'남':gender?'여':'',hope:hope==='다른양'?'다른 양':hope?'기름부음받은 자':''};Object.assign(p,dtcFields113(r));p.unbaptized=norm(r['미침례 기록'])==='미침례';for(let [k,h] of [['elder','장로'],['servant','봉사의 종'],['regular','정규 파이오니아'],['special','특별 파이오니아'],['missionary','야외 선교인']])p[k]=bool(r[h],name+' '+h);must(!p.birth||!p.baptism||p.birth<=p.baptism,`${name}: 침례일이 생년월일보다 빠릅니다.`);return p}
 function num(s,label,integer=false){s=trim(s);if(!s)return null;must(/^\d+(\.\d+)?$/.test(s)&&Number.isFinite(Number(s))&&(!integer||Number.isInteger(Number(s)))&&Number(s)<=10000,`${label}: 숫자 오류`);return Number(s)}
 function status(s){s=norm(s);if(['','미보고','미제출','pending'].includes(s))return 'missing';if(['불참','미참여','0','n','no','false','아니오','아니요','x'].includes(s))return 'no';if(['참여','1','y','yes','true','예','네','o','○','✓','✔','☑','참'].includes(s))return 'yes';throw Error(`봉사 참여 값 오류: ${s}`)}
-const image=new Image();image.src=BG;const ready=image.decode();function draw(canvas,p){let c=canvas.getContext('2d');canvas.width=1428;canvas.height=Math.round(canvas.width*PH/PW);c.drawImage(image,0,0,canvas.width,canvas.height);if(!p)return;const cardYear=p.cardYear||year;c.save();c.scale(canvas.width/PW,canvas.height/PH);c.fillStyle='#000';c.strokeStyle='#000';c.textBaseline='middle';function textField(k,v,center=false){if(v===null||v===undefined||v==='')return;if(typeof v==='number')v=roundDisplay113(v,0);let [x,y,x2,y2]=FIELDS[k],w=x2-x-5;if(p.cr126&&k.startsWith('905_')){crNote126(c,k,v,FIELDS[k]);return;}let fs=11;c.font=`${fs}px "Noto Sans KR", "Malgun Gothic", "SamsungOne", sans-serif`;while(c.measureText(String(v)).width>w&&fs>6){fs-=.5;c.font=`${fs}px "Noto Sans KR", "Malgun Gothic", "SamsungOne", sans-serif`}c.textAlign=center?'center':'left';if(c.measureText(String(v)).width<=w){c.fillText(String(v),center?(x+x2)/2:x+2,(y+y2)/2);return}let lines=[''];for(let ch of String(v)){if(c.measureText(lines.at(-1)+ch).width>w){lines.push('')}lines[lines.length-1]+=ch}if(lines.length>2){lines=lines.slice(0,2);while(c.measureText(lines[1]+'…').width>w)lines[1]=lines[1].slice(0,-1);lines[1]+='…'}lines.forEach((line,i)=>c.fillText(line,x+2,(y+y2)/2+(i-(lines.length-1)/2)*7));}function check(k,v){if(!v)return;let [x,y,x2,y2]=FIELDS[k],w=x2-x,h=y2-y;c.lineWidth=1.5;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x+w*.22,y+h*.48);c.lineTo(x+w*.43,y+h*.72);c.lineTo(x+w*.8,y+h*.23);c.stroke()};textField('900_1_Text_SanSerif',p.name);textField('900_2_Text_SanSerif',p.birth);textField('900_5_Text_SanSerif',p.baptism);[p.gender==='남',p.gender==='여',p.hope==='다른 양',p.hope==='기름부음받은 자',p.elder,p.servant,p.regular,p.special,p.missionary].forEach((v,i)=>check(`900_${[3,4,6,7,8,9,10,11,12][i]}_CheckBox`,v));textField('900_13_Text_C_SanSerif',cardYear,true);let sum=0,has=false;months.forEach((m,i)=>{if(p.cutoff110&&monthKey(cardYear,m)>p.cutoff110)return;let r=p.summaryRows?p.summaryRows[i]:reports.get(key(p.id,monthKey(cardYear,m)));if(!r)return;let n=20+i;check(`901_${n}_CheckBox`,r.status==='yes');textField(`902_${n}_Text_C_SanSerif`,r.studies,true);check(`903_${n}_CheckBox`,r.aux);textField(`904_${n}_S21_Value`,r.hours,true);textField(`905_${n}_Text_SanSerif`,r.note);if(r.hours!==null&&r.hours!==undefined){sum+=r.hours;has=true}});if(has)textField('904_32_S21_Value',sum,true);c.restore()}
+const image=new Image();image.src=BG;const ready=image.decode();function draw(canvas,p){let c=canvas.getContext('2d');canvas.width=1428;canvas.height=Math.round(canvas.width*PH/PW);c.drawImage(image,0,0,canvas.width,canvas.height);if(!p)return;const cardYear=p.cardYear||year;c.save();c.scale(canvas.width/PW,canvas.height/PH);c.fillStyle='#000';c.strokeStyle='#000';c.textBaseline='middle';function textField(k,v,center=false){if(v===null||v===undefined||v==='')return;if(typeof v==='number')v=roundDisplay113(v,0);let [x,y,x2,y2]=FIELDS[k],w=x2-x-5;if(p.cr126&&k.startsWith('905_')){crNote126(c,k,v,FIELDS[k]);return;}let fs=11;c.font=`${fs}px "Noto Sans KR", "Malgun Gothic", "SamsungOne", sans-serif`;while(c.measureText(String(v)).width>w&&fs>6){fs-=.5;c.font=`${fs}px "Noto Sans KR", "Malgun Gothic", "SamsungOne", sans-serif`}c.textAlign=center?'center':'left';if(c.measureText(String(v)).width<=w){c.fillText(String(v),center?(x+x2)/2:x+2,(y+y2)/2);return}let lines=[''];for(let ch of String(v)){if(c.measureText(lines.at(-1)+ch).width>w){lines.push('')}lines[lines.length-1]+=ch}if(lines.length>2){lines=lines.slice(0,2);while(c.measureText(lines[1]+'…').width>w)lines[1]=lines[1].slice(0,-1);lines[1]+='…'}lines.forEach((line,i)=>c.fillText(line,x+2,(y+y2)/2+(i-(lines.length-1)/2)*7));}function check(k,v){if(!v)return;let [x,y,x2,y2]=FIELDS[k],w=x2-x,h=y2-y;c.lineWidth=1.5;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x+w*.22,y+h*.48);c.lineTo(x+w*.43,y+h*.72);c.lineTo(x+w*.8,y+h*.23);c.stroke()};textField('900_1_Text_SanSerif',p.name);textField('900_2_Text_SanSerif',p.birth);textField('900_5_Text_SanSerif',p.baptism);[p.gender==='남',p.gender==='여',p.hope==='다른 양',p.hope==='기름부음받은 자',p.elder,p.servant,p.regular,p.special,p.missionary].forEach((v,i)=>check(`900_${[3,4,6,7,8,9,10,11,12][i]}_CheckBox`,v));textField('900_13_Text_C_SanSerif',cardYear,true);let sum=0,has=false;months.forEach((m,i)=>{if(p.cutoff110&&monthKey(cardYear,m)>p.cutoff110)return;let r=p.summaryRows?p.summaryRows[i]:reports.get(key(p.id,monthKey(cardYear,m)));if(!r)return;let n=20+i;check(`901_${n}_CheckBox`,r.status==='yes');textField(`902_${n}_Text_C_SanSerif`,r.studies,true);check(`903_${n}_CheckBox`,r.aux);textField(`904_${n}_S21_Value`,r.hours,true);textField(`905_${n}_Text_SanSerif`,r.noteNames128?{note:r.note,groups:r.noteNames128}:r.note);if(r.hours!==null&&r.hours!==undefined){sum+=r.hours;has=true}});if(has)textField('904_32_S21_Value',sum,true);c.restore()}
 function pageGroups(list){let groups=new Map();for(let c of list){if(!groups.has(c.id))groups.set(c.id,[]);groups.get(c.id).push(c)}return [...groups.values()].map(cs=>({id:cs[0].id,name:cs[0].name,cs,category:cs.some(c=>c.category==='reg')?'reg':cs.some(c=>c.category==='aux')?'aux':'pub'}))}
 function drawPage(canvas,page){if(page?.s88){drawS88113(canvas,page);return;}if(page?.toc110){drawToc110(canvas,page);return}if(page?.tableReport){drawReport(canvas,page);return}if(page?.aggregate&&page.cr126){crDraw126(canvas,page);return;}if(page?.aggregate){draw(canvas,page.cs[0]);let c=canvas.getContext('2d');c.save();c.scale(canvas.width/PW,canvas.height/PH);c.font='9px sans-serif';c.fillStyle='#333';c.textAlign='left';c.textBaseline='middle';c.fillText(page.aggMode==='reference'?'첨부 2026 종합기록 기준 · 특별 제외 · 9월 시간고려 및 3월 비정규 예외 반영':page.aggMode==='official'?'회중 보고 기준 · 특파·선교인 제외 · 실제 야외 시간만':'내부 관리 기준 · 특파·선교인 포함 · 시간고려 제외',18,470);c.restore();return}if(!page||(!page.forceBoth110&&selectedYears().length===1)){let single=page?.cs[0];draw(canvas,page?.latest?{...single,...page.latest,cardYear:single.cardYear}:single);return}let base=page.latest?{...page.cs.at(-1),...page.latest}:page.cs.at(-1),a=document.createElement('canvas'),b=document.createElement('canvas');draw(canvas,base);let c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,k=h/PH;
 function copyTable(target,y){let match=page.cs.find(c=>c.cardYear===y);draw(target,match||{...base,cardYear:y,regular:false,special:false,missionary:false});return match}
@@ -563,7 +563,11 @@ function crExplicitEvents127(mon,cat,mode,events=movementLog,rpEvents=rpMovement
  for(const e of events){
   if(e.month!==mon||!e.id||!['in','out','new','react'].includes(e.type))continue;
   // Event month role only; no inference from latest roster or missing neighboring month.
-  if(!scope.includes(crRole126(e.id,mon,meta)))continue;
+  const role=crRole126(e.id,mon,meta);
+  // Confirmed departure rows can be empty or absent. Use the previous month's
+  // confirmed role only for publisher departures, never for new/in/react.
+  const prevRole=e.type==='out'&&cat==='pub'&&!role?crRole126(e.id,rpPreviousMonth127(mon),meta):null;
+  if(!scope.includes(role)&&!scope.includes(prevRole))continue;
   // A congregation-new/reactivation event is not an RP appointment/reappointment.
   if(cat==='reg'&&!['in','out'].includes(e.type))continue;
   accepted.set(JSON.stringify([e.id,mon,e.type]),e);
@@ -579,15 +583,25 @@ function crExplicitEvents127(mon,cat,mode,events=movementLog,rpEvents=rpMovement
   for(const [id,types] of byId)if(types.size>1)for(const k of types)accepted.delete(JSON.stringify([id,mon,k]));
  }
  const order=cat==='reg'?[['in','전입'],['out','전출'],['rpNew','신규'],['rpStop','중단']]:[['in','전입'],['out','전출'],['new','신규'],['react','재활']];
- return order.flatMap(([k,label])=>{const n=[...accepted.values()].filter(e=>e.type===k).length;return n?[label+n]:[];});
+ return order.flatMap(([k,label])=>{const ids=[...accepted.values()].filter(e=>e.type===k).map(e=>e.id);return ids.length?[{type:k,label,ids}]:[];});
 }
-// v1.27 RP-M01~12: compare actual monthly report rosters by stable ID.
+// v1.28 RP-M01~12: compare actual monthly report rosters by stable ID.
 function rpPreviousMonth127(mon){
  if(!crValidMonth126(mon))return '';
  const y=Number(mon.slice(0,4)),m=Number(mon.slice(5));
  return String(m===1?y-1:y).padStart(4,'0')+'-'+String(m===1?12:m-1).padStart(2,'0');
 }
-function rpRoster127(data){
+// v1.28 RP-V01~07: a confirmed out row is movement evidence, not membership.
+function rpDeparted128(mon,events){
+ const out=new Set(),back=new Set();
+ for(const e of events)if(e.id&&e.month===mon){
+  if(e.type==='out')out.add(e.id);
+  if(['in','new','react'].includes(e.type))back.add(e.id);
+ }
+ for(const id of back)out.delete(id); // ambiguous same-month return: do not infer absence
+ return out;
+}
+function rpRoster127(data,departed=new Set()){
  if(!Array.isArray(data?.members)||!data.members.length)return null;
  // Empty/unsubmitted template is not evidence of absence. A real report (including
  // an explicit no or zero) anywhere in the month establishes a comparison month.
@@ -595,16 +609,16 @@ function rpRoster127(data){
  if(!ready)return null;
  const rows=new Map(),known=new Set(['전','보','정','특','선']);
  for(const r of data.members){
-  if(!r.id)continue;
+  if(!r.id||departed.has(r.id))continue;
   const cat=known.has(r.cat)?r.cat:null;
   if(!rows.has(r.id))rows.set(r.id,cat);
   else if(rows.get(r.id)!==cat)rows.set(r.id,null);
  }
- return rows.size?rows:null;
+ return rows.size||data.members.some(r=>r.id&&departed.has(r.id))?rows:null; // allow legitimately empty end-of-month roster
 }
-function rpTransitions127(mon,meta,limit){
+function rpTransitions127(mon,meta,limit,events=movementLog){
  if(!crValidMonth126(mon)||mon>limit)return null;
- const previous=rpRoster127(meta.get(rpPreviousMonth127(mon))),current=rpRoster127(meta.get(mon));
+ const prev=rpPreviousMonth127(mon),previous=rpRoster127(meta.get(prev),rpDeparted128(prev,events)),current=rpRoster127(meta.get(mon),rpDeparted128(mon,events));
  if(!previous||!current)return null;
  const byId=new Map();
  for(const [id,cat] of previous){
@@ -618,36 +632,92 @@ function rpTransitions127(mon,meta,limit){
  for(const [id,cat] of current)if(cat==='정'&&!previous.has(id))byId.set(id,'in');
  return byId;
 }
-function crEvents126(mon,cat,mode,events=movementLog,rpEvents=rpMovement126,meta=monthMeta,limit=statDate122().slice(0,7)){
+function crEventDetails128(mon,cat,mode,events=movementLog,rpEvents=rpMovement126,meta=monthMeta,limit=statDate122().slice(0,7)){
  if(cat!=='reg')return crExplicitEvents127(mon,cat,mode,events,rpEvents,meta,limit);
  if(!crValidMonth126(mon)||mon>limit)return [];
- const changes=rpTransitions127(mon,meta,limit);
- // If comparison is unavailable, do not infer. Only retain the v1.26 confirmed,
- // explicit records; in particular a confirmed transfer-in remains usable.
- if(changes===null)return crExplicitEvents127(mon,cat,mode,events,rpEvents,meta,limit);
+ const changes=rpTransitions127(mon,meta,limit,events);
+ // A confirmed departure may be a blank movement-only row, or absent entirely.
+ // When comparison is unavailable retain the explicit records, plus a confirmed
+ // departure with an independently known previous-month regular role.
+ const prev=rpPreviousMonth127(mon),departed=rpDeparted128(mon,events);
+ if(changes===null){
+  const groups=crExplicitEvents127(mon,cat,mode,events,rpEvents,meta,limit);
+  for(const id of departed)if(crRole126(id,prev,meta)==='정'&&!rpDeparted128(prev,events).has(id)){
+   let group=groups.find(g=>g.type==='out');if(!group){group={type:'out',label:'전출',ids:[]};groups.push(group);}
+   if(!group.ids.includes(id))group.ids.push(id);
+  }
+  const order=['in','out','rpNew','rpStop'];return groups.sort((a,b)=>order.indexOf(a.type)-order.indexOf(b.type));
+ }
  // Confirmed transfers-in can occur within the same month without a role change.
  // A monthly transition is authoritative for this ID; never count it twice.
  for(const e of events)if(e.month===mon&&e.type==='in'&&e.id&&crRole126(e.id,mon,meta)==='정'&&!changes.has(e.id))changes.set(e.id,'in');
  return [['in','전입'],['out','전출'],['rpNew','신규'],['rpStop','중단']].flatMap(([type,label])=>{
-  const n=[...changes.values()].filter(v=>v===type).length;return n?[label+n]:[];
+  const ids=[...changes].filter(([,v])=>v===type).map(([id])=>id);return ids.length?[{type,label,ids}]:[];
  });
 }
-function crRows126(y,mode,cat,limit=statDate122().slice(0,7)){
+function crEvents126(mon,cat,mode,events=movementLog,rpEvents=rpMovement126,meta=monthMeta,limit=statDate122().slice(0,7)){
+ return crEventDetails128(mon,cat,mode,events,rpEvents,meta,limit).map(g=>g.label+g.ids.length);
+}
+function crRows126(y,mode,cat,limit=statDate122().slice(0,7),includeNames=false){
  return aggData(y,mode,cat).map((r,i)=>{
   const mon=monthKey(y,months[i]);if(mon>limit)return null;
-  const changes=crEvents126(mon,cat,mode,movementLog,rpMovement126,monthMeta,limit);
-  if(!changes.length)return r;
-  return r?{...r,note:r.note+' / '+changes.join('·')}:{month:mon,count:null,studies:null,hours:null,note:changes.join('·'),status:'summary',aux:false};
+  const groups=crEventDetails128(mon,cat,mode,movementLog,rpMovement126,monthMeta,limit);
+  if(!groups.length)return r;
+  const changes=groups.map(g=>g.label+g.ids.length);
+  const row=r?{...r,note:r.note+' / '+changes.join('·')}:{month:mon,count:null,studies:null,hours:null,note:changes.join('·'),status:'summary',aux:false};
+  // Names are resolved by ID, including historical people, only on PDF pages.
+  if(includeNames&&['pub','reg'].includes(cat)){
+   const names=new Map(people.map(p=>[p.id,p.name]));
+   row.noteNames128=groups.map(g=>({label:g.label,names:g.ids.map(id=>names.get(id)||'')}));
+  }
+  return row;
  });
 }
 function crPage126(sel,mode,cat,label){
  const ys=crYears126(sel);must(mode!=='reference'||ys.length===1&&ys[0]===2026,'기존 비교 기준은 2026 단일 연도 전용입니다.');
- return {aggregate:true,cr126:true,aggMode:mode,id:'summary-'+cat,name:label,cs:ys.map(y=>({cr126:true,name:label,cardYear:y,regular:cat==='reg',summaryRows:crRows126(y,mode,cat)}))};
+ return {aggregate:true,cr126:true,aggMode:mode,id:'summary-'+cat,name:label,cs:ys.map(y=>({cr126:true,name:label,cardYear:y,regular:cat==='reg',summaryRows:crRows126(y,mode,cat,statDate122().slice(0,7),true)}))};
 }
 function crFilename126(sel,mode,label){
  const ys=crYears126(sel);return ys.length===1?aggFilename(ys[0],mode,label):'S-21_'+ys.join('-')+'_'+label.replace(/ /g,'')+'_종합기록_'+(mode==='official'?'회중보고':'내부관리')+'_통합1쪽.pdf';
 }
+// PDF-N01~06: numbers keep the existing size; names are rendered at the
+// existing 6.5px minimum. Never silently truncate or print unverifiable names.
+function crNamedNote128(c,k,v,coords){
+ const [x,y,x2,y2]=coords,w=x2-x-5,h=y2-y;
+ const font=size=>size+'px "Noto Sans KR", "Malgun Gothic", "SamsungOne", sans-serif';
+ const measure=(t,size)=>{c.font=font(size);return c.measureText(t).width;};
+ const groups=v.groups;
+ must(groups.every(g=>g.names.length&&g.names.every(n=>typeof n==='string'&&n.trim())),'비고란 변동자 성명 확인 필요: '+k+' · PDF를 생성하지 않았습니다.');
+ const names=groups.map(g=>g.label+': '+g.names.join(', ')).join(' / ');
+ const num=String(v.note),ns=6.5;
+ let size=9;while(size>ns&&measure(num,size)>w)size-=.5;
+ const fail='비고란 글자 범위 초과: '+k+' · 성명 누락 방지를 위해 PDF를 생성하지 않았습니다.';
+ must(measure(num,size)<=w,fail);
+ c.textAlign='left';
+ if(measure(names,ns)<=w&&size+ns+1<=h+0.01){
+  const top=y+(h-size-ns-1)/2;
+  c.font=font(size);c.fillText(num,x+2,top+size/2);
+  c.font=font(ns);c.fillText(names,x+2,top+size+1+ns/2);
+  return;
+ }
+ // Use the remaining width on the first line before wrapping the name text.
+ const prefix='  ',available=w-measure(num,size),first=[];
+ let rest=names;
+ if(available>measure(prefix,ns)){
+  for(const token of names.match(/\S+\s*/g)||[]){
+   if(measure(prefix+first.join('')+token,ns)>available)break;
+   first.push(token);
+  }
+  rest=names.slice(first.join('').length);
+ }
+ must(measure(rest,ns)<=w&&size+ns+1<=h+0.01,fail);
+ const top=y+(h-size-ns-1)/2;
+ c.font=font(size);c.fillText(num,x+2,top+size/2);
+ if(first.length){const dx=measure(num,size);c.font=font(ns);c.fillText(prefix+first.join('').trimEnd(),x+2+dx,top+size/2);}
+ c.font=font(ns);if(rest)c.fillText(rest,x+2,top+size+1+ns/2);
+}
 function crNote126(c,k,v,coords){
+ if(v&&typeof v==='object'&&v.groups)return crNamedNote128(c,k,v,coords);
  const [x,y,x2,y2]=coords,w=x2-x-5, h=y2-y, str=String(v);let lines=null,size=9;
  for(;size>=6.5;size-=.5){
   c.font=size+'px "Noto Sans KR", "Malgun Gothic", "SamsungOne", sans-serif';
@@ -1104,7 +1174,7 @@ function decorateRC(root,a,b,c,master,go){
 function priorPrintable(r){let allowed=['보','정','특','선'].includes(r.cat);return {...r,aux:r.cat==='보'&&r.status==='yes',hours:allowed?r.hours:null,note:[`이전 회중`,r.note,r.credit>0?`시간고려 ${r.credit}`:'',r.hours!==null&&!allowed?`보고 시간 ${r.hours}(확인 필요)`:''].filter(Boolean).join(' / ')};}
 // Additional printable reports (not official S-88 form; original A sheet layout semantics).
 function reportPages(title,subtitle,headers,rows,widths,perPage=30){let chunks=[];for(let i=0;i<rows.length;i+=perPage)chunks.push(rows.slice(i,i+perPage));if(!chunks.length)chunks=[[]];return chunks.map((r,i)=>({tableReport:true,title,subtitle,headers,rows:r.map(row=>row.map(v=>typeof v==='number'?roundDisplay113(v,0):v)),widths,part:i+1,parts:chunks.length}));}
-function drawReport(canvas,p){canvas.width=1428;canvas.height=Math.round(canvas.width*PH/PW);let c=canvas.getContext('2d');c.scale(canvas.width/PW,canvas.height/PH);c.fillStyle='#fff';c.fillRect(0,0,PW,PH);c.fillStyle='#203c55';c.font='bold 19px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';c.fillText(p.title,25,38);c.font='10px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';c.fillStyle='#3b4959';c.fillText(p.subtitle,25,58);let x0=25,y=79,w=PW-50,weights=p.widths||p.headers.map(()=>1),sw=weights.reduce((a,b)=>a+b,0),cols=weights.map(a=>a*w/sw),rh=Math.min(22,Math.floor(700/(p.rows.length+1)));rh=Math.max(17,rh);function line(vals,header,i){let x=x0;c.fillStyle=header?'#dce7ef':i%2?'#f5f7f9':'#fff';c.fillRect(x,y,w,rh);c.strokeStyle='#cbd3da';c.lineWidth=.5;c.strokeRect(x,y,w,rh);for(let j=0;j<cols.length;j++){let t=String(vals[j]??''),cw=cols[j];c.font=(header?'bold ':'')+'9px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';while(c.measureText(t).width>cw-6&&t.length>1)t=t.slice(0,-1);if(t!==String(vals[j]??''))t=t.slice(0,-1)+'…';c.fillStyle='#222';c.textBaseline='middle';c.fillText(t,x+3,y+rh/2);x+=cw;c.strokeStyle='#cbd3da';c.beginPath();c.moveTo(x,y);c.lineTo(x,y+rh);c.stroke()}y+=rh}line(p.headers,true,0);p.rows.forEach((r,i)=>line(r,false,i));c.textBaseline='alphabetic';c.fillStyle='#445';c.font='9px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';c.fillText(`서기 업무용 · ${p.part}/${p.parts}쪽`,25,PH-23);}
+function drawReport(canvas,p){canvas.width=1428;canvas.height=Math.round(canvas.width*PH/PW);let c=canvas.getContext('2d');c.scale(canvas.width/PW,canvas.height/PH);c.fillStyle='#fff';c.fillRect(0,0,PW,PH);c.fillStyle='#203c55';c.font='bold 19px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';c.fillText(p.title,25,38);c.font='10px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';c.fillStyle='#3b4959';c.fillText(p.subtitle,25,58);let x0=25,y=79,w=PW-50,weights=p.widths||p.headers.map(()=>1),sw=weights.reduce((a,b)=>a+b,0),cols=weights.map(a=>a*w/sw),rh=Math.min(22,Math.floor(700/(p.rows.length+1)));rh=Math.max(17,rh);function line(vals,header,i){let x=x0;c.fillStyle=header?'#dce7ef':i%2?'#f5f7f9':'#fff';c.fillRect(x,y,w,rh);c.strokeStyle='#cbd3da';c.lineWidth=.5;c.strokeRect(x,y,w,rh);for(let j=0;j<cols.length;j++){let t=String(vals[j]??''),cw=cols[j];c.font=(header?'bold ':'')+'9px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';if(header&&p.title==='정규 파이오니아 연간 비교표'&&j===cols.length-1&&t==='600시간 대비'){let fs=9;while(c.measureText(t).width>cw-6&&fs>6.5){fs-=.5;c.font='bold '+fs+'px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';}}while(c.measureText(t).width>cw-6&&t.length>1)t=t.slice(0,-1);if(t!==String(vals[j]??''))t=t.slice(0,-1)+'…';c.fillStyle='#222';c.textBaseline='middle';c.fillText(t,x+3,y+rh/2);x+=cw;c.strokeStyle='#cbd3da';c.beginPath();c.moveTo(x,y);c.lineTo(x,y+rh);c.stroke()}y+=rh}line(p.headers,true,0);p.rows.forEach((r,i)=>line(r,false,i));c.textBaseline='alphabetic';c.fillStyle='#445';c.font='9px "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';c.fillText(`서기 업무용 · ${p.part}/${p.parts}쪽`,25,PH-23);}
 function attendancePages(){return attendanceExtraPages110(activeYears.flatMap(y=>annualStats(y).all));}
 function comparePages(cat,y,ids=null){let ps=latestPeople().filter(p=>latestCategory(p)===cat&&(!ids||ids.has(p.id)));let heads=['성명',...months.map(m=>m+'월'),cat==='reg'?'시간 합계':'참여월',cat==='reg'?'시간고려':'보조월',cat==='reg'?'인정 합계':'연구 합계',...(cat==='reg'?['600시간 대비']:[])];let rows=ps.map(p=>{let rs=months.map(m=>rawReports.get(key(p.id,monthKey(y,m))));let yes=rs.filter(r=>r?.status==='yes');let isPio=r=>r&&['보','정','특','선'].includes(r.cat);return [p.name,...rs.map(r=>!r||r.status==='missing'?'—':cat==='reg'?(isPio(r)?r.hours??'—':'—'):r.status==='yes'?(r.cat==='보'?'보':'Y'):'N'),cat==='reg'?sum(rs.filter(isPio),r=>r.hours):yes.length,cat==='reg'?sum(rs.filter(isPio),r=>r.credit):yes.filter(r=>r.cat==='보').length,cat==='reg'?sum(rs.filter(isPio),r=>(r.hours??0)+(r.credit??0)):sum(yes,r=>r.studies),...(cat==='reg'?[rs.every(r=>r?.cat==='정'&&r.status!=='missing'&&r.hours!=null)?sum(rs.filter(isPio),r=>(r.hours??0)+(r.credit??0))-600:'—']:[])]});return reportPages((cat==='reg'?'정규 파이오니아':'전도인')+' 연간 비교표',`${y} 봉사 연도 · 최신 자격 · 현재 회중 기록만 · — 미입력/해당 없음`,heads,rows,[2.6,...months.map(()=>1),1.6,1.6,1.6,...(cat==='reg'?[1.7]:[])],30);}
 function xesc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]))}
@@ -1121,7 +1191,7 @@ $('regGroupsZip').onclick=()=>task(async()=>{let files=[];for(let g of currentGr
 $('regName').onclick=()=>task(async()=>{let ps=latestPages('reg').filter(p=>p.id===$('regPerson').value);must(ps.length,'정규 파이오니아 선택 필요');download(await pdf(ps),fileName(ps[0].name+'_정규'));msg('정규 개인 PDF 완료')});
 $('combineSelected').onclick=()=>task(async()=>{let ids=new Set([...$('combineList').selectedOptions].map(o=>o.value)),ps=latestPages().filter(p=>ids.has(p.id));must(ps.length,'합칠 전도인 선택 필요');download(await pdf(ps),fileName('선택_통합'));msg(`선택 카드 ${ps.length}쪽 통합 PDF 완료`)});
 $('shepherdZip').onclick=()=>task(async()=>{let g=$('autoGroup').value,all=latestPages('all',g),reg=latestPages('reg',g);must(all.length,'집단 없음');let files=[[fileName(groupLabel(g)+'_전체'),await pdf(all)]];if(reg.length)files.push([fileName(groupLabel(g)+'_정규'),await pdf(reg)]);download(await zipStore(files),`${groupLabel(g)}_업무자료.zip`);msg('선택 집단 업무 자료 ZIP 완료')});
-$('visitZip').onclick=()=>task(async()=>{let y=+$('autoYear').value,files=[];for(let [cat,label] of [['pub','일반'],['reg','정규'],['special','특별파이오니아'],['missionary','야외선교인'],['all','전체']]){let ps=latestPages(cat);if(ps.length)files.push([fileName('최신_'+label),await pdf(ps)])}for(let [cat,label] of aggCats)files.push([aggFilename(y,'official',label),await pdf([aggPage(y,'official',cat,label)])]);files.push(['집회참석_업무용.pdf',await pdf(attendancePages())],['최신명단.xlsx',await rosterWorkbook()]);download(await zipStore(files),`순회방문_업무자료_${y}.zip`);msg('순회 방문 업무 자료 ZIP 완료 (공식 제출 전 검토)')});
+$('visitZip').onclick=()=>task(async()=>{let y=+$('autoYear').value,files=[];for(let [cat,label] of [['pub','일반'],['reg','정규'],['special','특별파이오니아'],['missionary','야외선교인'],['all','전체']]){let ps=latestPages(cat);if(ps.length)files.push([fileName('최신_'+label),await pdf(ps)])}for(let [cat,label] of aggCats)files.push([aggFilename(y,'official',label),await pdf([['pub','reg'].includes(cat)?crPage126(y,'official',cat,label):aggPage(y,'official',cat,label)])]);files.push(['집회참석_업무용.pdf',await pdf(attendancePages())],['최신명단.xlsx',await rosterWorkbook()]);download(await zipStore(files),`순회방문_업무자료_${y}.zip`);msg('순회 방문 업무 자료 ZIP 완료 (공식 제출 전 검토)')});
 
 
 // v0.7 additions: folder permissions only, never save personal data in browser storage.
@@ -1239,7 +1309,7 @@ function navScroll113(pos,width,left,itemWidth){if(left<pos)return Math.max(0,le
 function makeMenus08(){let lists=[nav08.map(x=>[x[0],x[1],x[0]]),nav08[navA][2].map(x=>[x[1],x[2],x[0]]),nav08[navA][2][navB][3].split('|').map(x=>[x,subIcon08[x]||'file',x])];[navA,navB,navC].forEach((v,i)=>{let row=$('nav08-'+i),savedScroll=row.scrollLeft;row.replaceChildren(...lists[i].map(([t,ic,full],j)=>{let b=el('button');b.type='button';b.setAttribute('aria-pressed',String(j===v));b.setAttribute('aria-label',full);b.title=full;b.dataset.index=j;if(i!==2)b.append(svg08(ic));if(i===0){let v=el('span',undefined,'nav08vertical');for(let ch of Array.from(t))v.append(el('span',ch));b.append(v)}else b.append(el('span',t));b.onclick=()=>{if(cryptoBusy90)return;menuHaptic082();if(i===0){navA=j;navB=navC=0}else if(i===1){navB=j;navC=0}else navC=j;route08();let pressed=$('nav08-'+i).querySelector('[data-index=\"'+j+'\"]');if(pressed){pressed.classList.add('nav08tap');pressed.addEventListener('animationend',()=>pressed.classList.remove('nav08tap'),{once:true})}};return b}));row.scrollLeft=savedScroll;});for(let i=0;i<3;i++){let row=$('nav08-'+i),sel=row.querySelector('[aria-pressed=true]');if(sel){let left=sel.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;row.scrollLeft=navScroll113(row.scrollLeft,row.clientWidth,left,sel.offsetWidth);}}$('nav08-path').textContent=nav08[navA][0]+' › '+nav08[navA][2][navB][0]+' › '+lists[2][navC][0];}
 function updateConnection083(){let b=$('nav08-connect'),st=$('nav08-status');if(!b||!st)return;let selected=connectionIds083.map(id=>$(id).files[0]||null),n=selected.filter(Boolean).length,loaded=validatedFiles083?.filter(Boolean).length||0,changed=!!validatedFiles083&&selected.some((f,i)=>f!==validatedFiles083[i]);let state,label,detail;if(validating083||startupRunning081||connectionChoosing084){state='loading';label='연결 확인 중';detail=loaded?`기존 검증 자료 ${loaded}/4 유지`:'파일 검사 중';}else if(loaded){state=changed||connectionFailure084?'pending':loaded===4?'ready':'optional';label=changed||connectionFailure084?'기존 자료 '+loaded+'/4':loaded===4?'✓ 연결 4/4':'✓ 연결 3/4';detail=`${activeYears[1]} 봉사 연도 · 최신 명부 ${current.size}명 · 연결 ${loaded}/4`+(changed?' · 새 선택 미검증':connectionFailure084?' · 새 연결 실패':loaded===3?' · 이전 회중 선택 자료 없음':'')+(lastConnection084?' · '+lastConnection084+' KST':'');}else{state=connectionError084?'error':n?'partial':'none';label=connectionError084?'자료 오류':n?'부분 선택 '+n+'/4':'미연결 0/4';detail=connectionError084?'검증 실패 · 자료 연결에서 원인 확인':n?`선택 ${n}/4 · 검증 완료 전`:'필수 엑셀 3종을 연결하세요';}if(loaded&&!changed&&!connectionFailure084&&!validating083&&!startupRunning081&&!connectionChoosing084){label=source91+' '+loaded+'/4';if(dirty91){state='pending';detail+=' · 암호화 저장 필요';}}if(loaded&&snapshot90)detail+=' · 버전 '+snapshot90.id.slice(0,8);b.dataset.state=state;b.textContent=label;b.title='자료 연결 관리 — '+detail;b.setAttribute('aria-label',b.title);st.textContent=detail;st.dataset.state=state;}
 function syncMessage083(){if(locked91||!$('msg'))return;let t=$('msg').textContent;let cls=$('msg').className;if(validatedFiles083&&t==='먼저 자료 폴더를 연결하세요.'){t='엑셀 연결 완료 · 자동 폴더는 별도 설정 사항입니다.';cls='ok';}nav08Msg.textContent=t;nav08Msg.className=cls;updateConnection083();}
-function setup08(){let h=document.querySelector('header');h.innerHTML='<div class="head08"><strong>S-21 기록 관리 <small>v1.27</small></strong><button type="button" id="nav08-connect">자료 연결</button></div><div id="nav08-status" role="status">자료 미연결</div>';nav08Root=el('nav');nav08Root.id='nav08';nav08Root.setAttribute('aria-label','기능 메뉴');for(let i=0;i<3;i++){let r=el('div',undefined,'nav08row lvl'+i);r.id='nav08-'+i;r.setAttribute('role','group');r.setAttribute('aria-label',['대메뉴','중메뉴','소메뉴'][i]);nav08Root.append(r)}let path=el('div');path.id='nav08-path';nav08Root.append(path);h.append(nav08Root);$('nav08-connect').onclick=()=>{if(!cryptoBusy90)userMove084(1,0,1)};oldMain08.id='depot08';oldMain08.hidden=true;oldMain08.inert=true;let main=el('main');main.id='screen08';let panel=el('section');panel.id='view08';main.append(panel);let stat=el('p');stat.id='global08';stat.setAttribute('role','status');main.append(stat);oldMain08.after(main);view08=panel;nav08Status=$('nav08-status');nav08Msg=stat;let observer=new MutationObserver(syncMessage083);observer.observe($('msg'),{childList:true,characterData:true,subtree:true,attributes:true});for(let id of ['dashYear','dashMonth','person','scope','search','filterRoster','filterGroup','filterRole','autoYear','autoGroup','groupChoice'])$(id).addEventListener('change',()=>{if(id==='dashYear'&&navA===4&&navB===2){route08(false)}else if(navA!==1||navB!==0)refresh08()});$('search').addEventListener('input',()=>{if(navA===3)refresh08()});if(typeof showDirectoryPicker!=='function'){for(let id of ['folderPick','folderRefresh','forgetFolder'])$(id).hidden=true;note08('폴더 자동 연결 미지원 환경에서는 다중 파일 선택을 이용합니다.');}
+function setup08(){let h=document.querySelector('header');h.innerHTML='<div class="head08"><strong>S-21 기록 관리 <small>v1.28</small></strong><button type="button" id="nav08-connect">자료 연결</button></div><div id="nav08-status" role="status">자료 미연결</div>';nav08Root=el('nav');nav08Root.id='nav08';nav08Root.setAttribute('aria-label','기능 메뉴');for(let i=0;i<3;i++){let r=el('div',undefined,'nav08row lvl'+i);r.id='nav08-'+i;r.setAttribute('role','group');r.setAttribute('aria-label',['대메뉴','중메뉴','소메뉴'][i]);nav08Root.append(r)}let path=el('div');path.id='nav08-path';nav08Root.append(path);h.append(nav08Root);$('nav08-connect').onclick=()=>{if(!cryptoBusy90)userMove084(1,0,1)};oldMain08.id='depot08';oldMain08.hidden=true;oldMain08.inert=true;let main=el('main');main.id='screen08';let panel=el('section');panel.id='view08';main.append(panel);let stat=el('p');stat.id='global08';stat.setAttribute('role','status');main.append(stat);oldMain08.after(main);view08=panel;nav08Status=$('nav08-status');nav08Msg=stat;let observer=new MutationObserver(syncMessage083);observer.observe($('msg'),{childList:true,characterData:true,subtree:true,attributes:true});for(let id of ['dashYear','dashMonth','person','scope','search','filterRoster','filterGroup','filterRole','autoYear','autoGroup','groupChoice'])$(id).addEventListener('change',()=>{if(id==='dashYear'&&navA===4&&navB===2){route08(false)}else if(navA!==1||navB!==0)refresh08()});$('search').addEventListener('input',()=>{if(navA===3)refresh08()});if(typeof showDirectoryPicker!=='function'){for(let id of ['folderPick','folderRefresh','forgetFolder'])$(id).hidden=true;note08('폴더 자동 연결 미지원 환경에서는 다중 파일 선택을 이용합니다.');}
  const r=render;render=function(){r();if(seenPeople08!==people&&people.length){seenPeople08=people;lastLoaded08=lastConnection084+' KST';}refresh08()};route08(false);}
 function recovery084(link=false){let row=el('div',undefined,'row');if(link){let b=el('button','다중 파일 선택');b.onclick=()=>userMove084(1,0,1);row.append(b);}let retry=el('button','자동 연결 재시도','secondary');retry.id='retry084';retry.disabled=startupRunning081||connectionChoosing084;retry.onclick=()=>startupFolder();row.append(retry);let encrypted=el('button','암호화 자료 연결','secondary');encrypted.onclick=()=>userMove084(1,0,4);row.append(encrypted);let drive=el('button','Google Drive 자료 가져오기','secondary');drive.onclick=()=>userMove084(1,0,5);row.append(drive);if(typeof showDirectoryPicker==='function'){let p=el('button','자료 폴더 연결','secondary');p.onclick=()=>$('folderPick').click();row.append(p);}view08.append(row);}
 function route08(scroll=true){restore08();makeMenus08();view08.replaceChildren();view08.append(el('h2',nav08[navA][2][navB][0]+' · '+nav08[navA][2][navB][3].split('|')[navC]));extra08=el('div');extra08.id='view08-data';let a=navA,b=navB,c=navC;
@@ -2720,7 +2790,7 @@ const RC47=(()=>{
  const status=(s)=>s==='기기 자동 저장 완료'?'ok':s==='자료 미연결'?'none':'warn';
  return {group,months,people,groups,names,s21,s3,version,status};
 })();
- const RC47_BUILD='v1.27';setup08();head().querySelector('strong').firstChild.textContent='S-21 ';const rc47Version=head().querySelector('small');const back113=el('button','← 뒤로');back113.type='button';back113.id='navBack113';back113.setAttribute('aria-label','이전 화면');function navBackAction113(){if(cryptoBusy90||lockBusy93||locked91||pendingChange94)return 'blocked';if(dirty91||lockState93?.dirty){report93('저장하지 않은 자료가 있습니다. 먼저 저장하거나 취소해 주세요.',true);return 'blocked';}const dlg=[...document.querySelectorAll('dialog[open]')].at(-1);if(dlg){if(dlg.id==='exitConfirm084'){dlg.close();return 'popup';}if(dlg.id==='s88Preview113'){closeS88Preview113();return 'popup';}if(typeof dlg.requestClose==='function'){dlg.requestClose();return 'popup';}report93('열린 창을 먼저 닫아 주세요.');return 'blocked';}if(!viewHistory93.length)return 'root';const t=viewHistory93.at(-1);moveNav93(...t,false);if([navA,navB,navC].join()===t.join()){viewHistory93.pop();restoreNav113(navSnapshots113.get(t));return 'moved';}return 'blocked';}let exiting113=false,backBusy084=false;function confirmExit113(fromPop=false){if(exiting113||$('exitConfirm084'))return false;const d=el('dialog');d.id='exitConfirm084';d.append(el('h2','프로그램을 종료하시겠습니까?'));const stay=el('button','계속 사용'),leave=el('button','종료','secondary');stay.type=leave.type='button';stay.autofocus=true;stay.onclick=()=>d.close();leave.onclick=()=>{if(exiting113||dirty91||lockState93?.dirty||cryptoBusy90||lockBusy93||locked91||pendingChange94){d.close();report93('자료 처리 중에는 종료할 수 없습니다.',true);return;}exiting113=true;d.close();setTimeout(()=>{exiting113=false;},1000);if(history.state?.s21Back113)history.go(-2);else history.back();};d.addEventListener('close',()=>{d.remove();if(!exiting113)try{armBack113();}catch{}},{once:true});d.append(stay,leave);document.body.append(d);d.showModal();stay.focus();return true;}function performBack084(fromPop=false){if(exiting113)return;if(backBusy084){if(fromPop)try{armBack113()}catch{};return;}backBusy084=true;try{const result=navBackAction113();if(result==='root')confirmExit113(fromPop);if(fromPop)armBack113();}catch(e){report93('뒤로가기 처리 실패',true);}finally{setTimeout(()=>{backBusy084=false;},120);}}back113.onclick=()=>performBack084();function armBack113(){if(history.state?.s21Back113)return;history.pushState({...history.state,s21Back113:true},'');}window.addEventListener('popstate',()=>performBack084(true));try{armBack113();}catch(e){console.warn('S21 history unavailable',e);}head().querySelector('#nav08-connect').before(back113);const initVersion113=RC47.version(RC47_BUILD);rc47Version.textContent=initVersion113.text;rc47Version.dataset.dev=String(initVersion113.dev);rc47Version.title=RC47_BUILD;
+ const RC47_BUILD='v1.28';setup08();head().querySelector('strong').firstChild.textContent='S-21 ';const rc47Version=head().querySelector('small');const back113=el('button','← 뒤로');back113.type='button';back113.id='navBack113';back113.setAttribute('aria-label','이전 화면');function navBackAction113(){if(cryptoBusy90||lockBusy93||locked91||pendingChange94)return 'blocked';if(dirty91||lockState93?.dirty){report93('저장하지 않은 자료가 있습니다. 먼저 저장하거나 취소해 주세요.',true);return 'blocked';}const dlg=[...document.querySelectorAll('dialog[open]')].at(-1);if(dlg){if(dlg.id==='exitConfirm084'){dlg.close();return 'popup';}if(dlg.id==='s88Preview113'){closeS88Preview113();return 'popup';}if(typeof dlg.requestClose==='function'){dlg.requestClose();return 'popup';}report93('열린 창을 먼저 닫아 주세요.');return 'blocked';}if(!viewHistory93.length)return 'root';const t=viewHistory93.at(-1);moveNav93(...t,false);if([navA,navB,navC].join()===t.join()){viewHistory93.pop();restoreNav113(navSnapshots113.get(t));return 'moved';}return 'blocked';}let exiting113=false,backBusy084=false;function confirmExit113(fromPop=false){if(exiting113||$('exitConfirm084'))return false;const d=el('dialog');d.id='exitConfirm084';d.append(el('h2','프로그램을 종료하시겠습니까?'));const stay=el('button','계속 사용'),leave=el('button','종료','secondary');stay.type=leave.type='button';stay.autofocus=true;stay.onclick=()=>d.close();leave.onclick=()=>{if(exiting113||dirty91||lockState93?.dirty||cryptoBusy90||lockBusy93||locked91||pendingChange94){d.close();report93('자료 처리 중에는 종료할 수 없습니다.',true);return;}exiting113=true;d.close();setTimeout(()=>{exiting113=false;},1000);if(history.state?.s21Back113)history.go(-2);else history.back();};d.addEventListener('close',()=>{d.remove();if(!exiting113)try{armBack113();}catch{}},{once:true});d.append(stay,leave);document.body.append(d);d.showModal();stay.focus();return true;}function performBack084(fromPop=false){if(exiting113)return;if(backBusy084){if(fromPop)try{armBack113()}catch{};return;}backBusy084=true;try{const result=navBackAction113();if(result==='root')confirmExit113(fromPop);if(fromPop)armBack113();}catch(e){report93('뒤로가기 처리 실패',true);}finally{setTimeout(()=>{backBusy084=false;},120);}}back113.onclick=()=>performBack084();function armBack113(){if(history.state?.s21Back113)return;history.pushState({...history.state,s21Back113:true},'');}window.addEventListener('popstate',()=>performBack084(true));try{armBack113();}catch(e){console.warn('S21 history unavailable',e);}head().querySelector('#nav08-connect').before(back113);const initVersion113=RC47.version(RC47_BUILD);rc47Version.textContent=initVersion113.text;rc47Version.dataset.dev=String(initVersion113.dev);rc47Version.title=RC47_BUILD;
  const status43=el('div');status43.id='rc43Status';status43.setAttribute('role','status');head().querySelector('.head08').after(status43);
  const st=$('nav08-status'),detail=el('div');detail.id='sourceDetails94';detail.hidden=true;st.after(detail);const sourceClickRC2=()=>head().classList.contains('rc2compact')?moveNav93(0,2,0):toggleSource94();st.onclick=sourceClickRC2;$('nav08-connect').onclick=sourceClickRC2;
  function relatedMoveRC2(a,b,c){
