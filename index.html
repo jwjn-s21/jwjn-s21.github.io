@@ -511,14 +511,46 @@ function affiliation113(id,mon,basis,ids,events,unknown){
  if(!state&&!es.length)return 'unknown';
  return state?'member':'nonmember';
 }
-function personalBasis113(mon,basis,ps,ids,events,unknown,meta,role='all'){
+function personalBasis113(mon,basis,ps,ids,events,unknown,meta,role='all',onRole=null){
  const roles={전:'pub',보:'aux',정:'reg',특:'special',선:'missionary'};const rows=meta.get(mon)?.members||[];const selected=[],uncertain=[];
- for(const p of ps){const state=affiliation113(p.id,mon,basis,ids,events,unknown);if(state==='nonmember')continue;if(state!=='member'){uncertain.push(p.id);continue;}const matches=rows.filter(r=>r.id===p.id);const cat=matches.length===1?roles[matches[0].cat]:matches.length===0&&mon===basis&&ids.has(p.id)?latestRole113(p):null;if(!cat){uncertain.push(p.id);continue;}if(role==='all'||role===cat)selected.push(p);}
+ for(const p of ps){const state=affiliation113(p.id,mon,basis,ids,events,unknown);if(state==='nonmember')continue;if(state!=='member'){uncertain.push(p.id);continue;}const matches=rows.filter(r=>r.id===p.id);const cat=matches.length===1?roles[matches[0].cat]:matches.length===0&&mon===basis&&ids.has(p.id)?latestRole113(p):null;if(!cat){uncertain.push(p.id);continue;}if(role==='all'||role===cat){selected.push(p);onRole?.(p.id,cat);}}
  return {selected,uncertain};
+}
+// PPDF-01~16: reuse confirmed basis membership/role and official personal-card rendering.
+function ppdfBasis134(mon,basis,role){
+ const roles=new Map(),result=personalBasis113(mon,basis,people,current,movementLog,movementUndated,monthMeta,role,(id,cat)=>roles.set(id,cat));
+ return {...result,roles};
+}
+function ppdfReportMonth134(id,years){
+ let last='';for(const y of years)for(const m of months){const mon=monthKey(y,m),r=personalRecord(id,mon);if((r?.status==='yes'||r?.status==='no')&&mon>last)last=mon;}
+ return last?last.slice(2).replace('-',''):'0000';
+}
+function ppdfDate134(t){const [y,m,d]=kstPartsRC2(t),z=n=>String(n).padStart(2,'0');return z(y%100)+z(m)+z(d);}
+function ppdfSafe134(v){return trim(v).normalize('NFC').replace(/[\x00-\x1f\x7f\\/:*?"<>|]/g,'_').replace(/[. ]+$/g,'')||'_';}
+function ppdfPlan134(result,years,t){
+ const prefix={pub:'전',aux:'전',reg:'정파',special:'특파',missionary:'선'},date=ppdfDate134(t),counts=new Map(),chosen=new Set(),keyName=v=>v.normalize('NFC').toLowerCase();
+ const rows=result.selected.map(p=>{const role=prefix[result.roles.get(p.id)];must(role,'기준월 자격 확인 필요');const stem=role+'_'+ppdfSafe134(p.name),suffix='_'+ppdfReportMonth134(p.id,years)+'_'+date+'.pdf',name=stem+suffix,k=keyName(name);counts.set(k,(counts.get(k)||0)+1);return {p,stem,suffix,name};});
+ for(const r of rows){let name=r.name;if(counts.get(keyName(name))>1){const stem=r.stem+'_'+ppdfSafe134(r.p.id);name=stem+r.suffix;let n=2;while(counts.has(keyName(name))||chosen.has(keyName(name)))name=stem+'-'+n+++r.suffix;}
+  must(!chosen.has(keyName(name)),'PDF 파일명 중복');chosen.add(keyName(name));r.name=name;}
+ return rows;
+}
+function ppdfGuard134(generation){S21AuthPolicy.require('pdf');must(S21AuthPolicy.state().generation===generation,'자료 인증이 변경되었습니다.');}
+async function ppdfBuild134(result,years,t){
+ const generation=S21AuthPolicy.state().generation;ppdfGuard134(generation);must(result.selected.length,'출력 대상 없음');
+ const plan=ppdfPlan134(result,years,t),files=[];
+ for(const [i,r] of plan.entries()){ppdfGuard134(generation);const p=r.p,page={id:p.id,name:p.name,forceBoth110:years.length===2,forceSingle129:years.length===1,cs:years.map(y=>card(p,y))};const blob=await pdf([page]);ppdfGuard134(generation);files.push([r.name,blob]);msg('개인별 PDF 생성 중: '+(i+1)+'/'+plan.length);}
+ ppdfGuard134(generation);const blob=await zipStore(files);ppdfGuard134(generation);return {blob,count:files.length,generation};
 }
 function personalBasisOutput113(defaultRole='all'){
  const basis=normalizeMonth(rosterBasis),mon=el('input'),role=el('select');mon.type='month';mon.max=basis;mon.value=[mon08(),latestReport084()?.mon,basis].find(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m||'')&&m<=basis)||'';for(const [v,l] of [['all','전체'],['pub','전도인'],['aux','보조 파이오니아'],['reg','정규 파이오니아'],['special','특별 파이오니아'],['missionary','야외 선교인']])role.add(new Option(l,v));role.value=defaultRole;const row=el('div',undefined,'row');const label=el('label','출력 기준월 ');label.append(mon);row.append(label,role);view08.append(row);note08('기준월의 확인된 소속 및 월별 자격만 사용합니다. 불확실한 대상은 제외합니다. 출력 봉사연도는 위에서 선택합니다.');
- action08('personalBasisPdf113','기준월 개인 카드 PDF',async()=>{S21AuthPolicy.require('pdf');must(/^\d{4}-(0[1-9]|1[0-2])$/.test(mon.value)&&mon.value<=basis,'기준월 확인 필요');const result=personalBasis113(mon.value,basis,people,current,movementLog,movementUndated,monthMeta,role.value);must(result.selected.length,'확인된 출력 대상 없음 · 미확인 '+result.uncertain.length+'명');if(result.uncertain.length&&!confirm('소속 또는 자격 미확인 '+result.uncertain.length+'명 제외 후 출력하시겠습니까?'))return;const years=selectedYears();must(years.length&&years.every(y=>activeYears.includes(y)),'출력 봉사연도를 확인하세요.');const pages=result.selected.map(p=>({id:p.id,name:p.name,cs:years.map(y=>card(p,y))}));const blob=await pdf(pages);S21AuthPolicy.require('pdf');download(blob,fileName('기준월_'+mon.value+'_'+role.value));});
+ const zipButton=action08('personalBasisZip134','기준월 개인별 PDF ZIP',async()=>{
+  S21AuthPolicy.require('pdf');const chosenMonth=mon.value,chosenRole=role.value,t=Date.now();must(/^\d{4}-(0[1-9]|1[0-2])$/.test(chosenMonth)&&chosenMonth<=basis,'기준월 확인 필요');
+  const result=ppdfBasis134(chosenMonth,basis,chosenRole);must(result.selected.length,'확인된 출력 대상 없음 · 미확인 '+result.uncertain.length+'명');if(result.uncertain.length&&!confirm('소속 또는 자격 미확인 '+result.uncertain.length+'명 제외 후 출력하시겠습니까?'))return;
+  const years=selectedYears();must(years.length&&years.every(y=>activeYears.includes(y)),'출력 봉사연도를 확인하세요.');const out=await ppdfBuild134(result,years,t);ppdfGuard134(out.generation);download(out.blob,'S-21_개인별_'+chosenMonth.slice(2).replace('-','')+'_'+ppdfDate134(t)+'.zip');msg('개인별 PDF '+out.count+'개 ZIP 다운로드 요청 완료');
+ });
+ const updateZipCount=()=>{const ok=/^\d{4}-(0[1-9]|1[0-2])$/.test(mon.value)&&mon.value<=basis;zipButton.textContent='기준월 개인별 PDF ZIP'+(ok?' ('+ppdfBasis134(mon.value,basis,role.value).selected.length+'개)':'');};
+ mon.addEventListener('change',updateZipCount);mon.addEventListener('input',updateZipCount);role.addEventListener('change',updateZipCount);updateZipCount();
+ action08('personalBasisPdf113','기준월 통합 PDF',async()=>{S21AuthPolicy.require('pdf');must(/^\d{4}-(0[1-9]|1[0-2])$/.test(mon.value)&&mon.value<=basis,'기준월 확인 필요');const result=personalBasis113(mon.value,basis,people,current,movementLog,movementUndated,monthMeta,role.value);must(result.selected.length,'확인된 출력 대상 없음 · 미확인 '+result.uncertain.length+'명');if(result.uncertain.length&&!confirm('소속 또는 자격 미확인 '+result.uncertain.length+'명 제외 후 출력하시겠습니까?'))return;const years=selectedYears();must(years.length&&years.every(y=>activeYears.includes(y)),'출력 봉사연도를 확인하세요.');const pages=result.selected.map(p=>({id:p.id,name:p.name,cs:years.map(y=>card(p,y))}));const blob=await pdf(pages);S21AuthPolicy.require('pdf');download(blob,fileName('기준월_'+mon.value+'_'+role.value));});
 }
 function auxPeriod113(start,end,reports=rawReports.values()){
  const valid=m=>typeof m==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(m);
