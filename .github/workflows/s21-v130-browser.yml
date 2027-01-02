@@ -1,7 +1,7 @@
-name: S21 v1.30 isolated browser audit (NO DEPLOY)
+name: S21 v1.31 isolated browser audit (NO DEPLOY)
 on:
   push:
-    branches: [v130-browser-audit]
+    branches: [v131-minimal-audit]
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,7 +9,7 @@ jobs:
   chromium:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    if: github.ref == 'refs/heads/v130-browser-audit'
+    if: github.ref == 'refs/heads/v131-minimal-audit'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,11 +22,21 @@ jobs:
           pip install playwright==1.62.0 openpyxl pymupdf
           python -m playwright install --with-deps chromium
       - name: Run actual browser audit, synthetic data only
-        run: python tests/browser130_followup.py
+        run: |
+          set +e
+          python tests/browser131.py
+          result1=$?
+          cp browser-evidence/results.json browser-evidence/regression.json
+          python tests/browser131_followup.py
+          result2=$?
+          cp browser-evidence/results.json browser-evidence/followup.json
+          test "$result1" = 0 && test "$result2" = 0
       - name: Retain non-sensitive test evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: s21-v130-browser-evidence
-          path: browser-evidence/results.json
+          name: s21-v131-browser-evidence
+          path: |
+            browser-evidence/regression.json
+            browser-evidence/followup.json
           retention-days: 7
